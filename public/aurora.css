@@ -1,0 +1,7 @@
+.fondo{position:relative;isolation:isolate;overflow:hidden;background:#1f172c}
+.fondo::before{position:absolute;inset:0;content:"";pointer-events:none;z-index:-6;inset:-50%;background:radial-gradient(ellipse 25.025000000000002% 28.6% at center,#fa7e59,transparent 98%);transform:translate(-11.5%,-10%);opacity:0.82;filter:blur(12px);mix-blend-mode:normal;animation:mdsLight0 7s ease-in-out infinite alternate;}
+@keyframes mdsLight0{0%{transform:translate(-11.5%,-10%)}100%{transform:translate(-4.5%,-1.5%)}}
+@media(prefers-reduced-motion:reduce){.fondo::before{animation:none}}
+.fondo::after{position:absolute;inset:0;content:"";pointer-events:none;z-index:-5;inset:-50%;background:radial-gradient(ellipse 29.26% 33.44% at center,#8550c7,transparent 98%);transform:translate(15%,15%);opacity:0.82;filter:blur(12px);mix-blend-mode:normal;animation:mdsLight1 11s ease-in-out infinite alternate;}
+@keyframes mdsLight1{0%{transform:translate(15%,15%)}100%{transform:translate(8%,6.5%)}}
+@media(prefers-reduced-motion:reduce){.fondo::after{animation:none}}

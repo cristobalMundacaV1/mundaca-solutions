@@ -1,0 +1,109 @@
+#experiencia.trial,#equipo{max-width:1180px;margin:auto;min-height:88svh;padding:110px 0 55px}
+.hospi #experiencia.trial,#equipo{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+#experiencia .device{width:min(100%,390px);grid-area:1/2}
+.storycopy h2,.caseTitle h2{font-size:clamp(44px,5vw,76px);letter-spacing:-.058em}
+.storycopy p{font-size:clamp(17px,1.4vw,21px)}
+#sim,.relay{scroll-margin-top:18px}
+#sim h3,.relay h3{outline:none}
+#sim svg,.relay svg{height:22px;width:22px;flex-shrink:0}
+.visitor{border-radius:40px;background:#f2f6f7;color:#103446;min-height:610px;padding:19px;font:16px/1.25 system-ui,sans-serif;letter-spacing:-.015em;display:flex;flex-direction:column;gap:12px}
+.visitor.bigger{font-size:19px}
+.haBar,.haBar strong,.haBtn,.searchBox,.pair,.deskBar,.pairLine,.counter{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.haBar strong{font-size:1.08em;letter-spacing:-.045em}
+.haBar strong svg{background:#103446;color:white;border-radius:50%;padding:6px;width:34px!important;height:34px!important}
+.haBtn,.categories button,.searchBox{border-radius:36px;background:white;border:1px solid #bed3da;min-height:47px;width:100%;font-weight:650;padding:10px 13px;justify-content:center}
+.haBar .haBtn{width:auto;font-size:.89em;min-height:42px}
+.visitor h3{font:700 1.52em/1.18 system-ui,sans-serif;letter-spacing:-.05em;text-align:center;margin:10px 0 16px}
+.visitor .sheet{flex:1}
+.searchBox{padding:0 10px 0 15px;border-color:#8db4c3}
+.searchBox input{min-width:0;flex:1;font:inherit;background:none;border:0;color:inherit;outline:none}
+.searchBox button{display:grid;place-items:center;min-width:40px;min-height:46px}
+.searchBox:focus-within,.visitor button:focus-visible{outline:3px solid #287a96!important;outline-offset:2px}
+.categories{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:17px 0}
+.categories button{border-radius:20px;min-height:108px;display:flex;flex-direction:column;align-items:center;gap:9px;padding:13px 6px;box-shadow:0 3px 8px #10344605;border-color:#d5e2e6}
+.categories button:last-child{grid-column:1/-1;min-height:93px}
+.categories svg{width:42px!important;height:42px!important;padding:8px;border-radius:14px;background:#e6f1f4}
+.visitor .primary{background:#103446;color:white;min-height:52px}
+.visitor .sub{background:transparent;border:0;color:#23556c}
+.visitor .pick{justify-content:space-between;min-height:55px;margin-top:10px;border-radius:17px;text-align:left}
+.pick span{font-size:.86em;color:#28718b}
+.haNote,.desc,.empty,.disclaimer,#speechNote{text-align:center;color:#526b78;font-size:.92em;line-height:1.4}
+.desc,.empty{margin:14px 0;font-size:1em;color:#173441}
+.disclaimer{font-size:.79em}
+.haMap{display:block;margin-top:10px;width:100%!important;height:auto!important}
+.haMap text{font:600 12px system-ui,sans-serif;text-anchor:middle;fill:#103446}
+.haFoot .pill{width:100%;margin-top:10px}
+.checkmark{display:grid;place-items:center;margin:45px auto 24px;width:114px;height:114px;background:#d3f1e8;color:#087d65;border-radius:50%;font-size:68px}
+.visitor [data-do=stairs]{background:#e3f1f5}
+.visitor .pair .haBtn{padding-inline:4px;font-size:.92em}
+.relay,.desk{border:1px solid #ffffff30;border-radius:32px;background:linear-gradient(135deg,#ffffff14,#ffffff02),color-mix(in srgb,var(--deep) 75%,transparent);box-shadow:0 24px 70px #0002;overflow:hidden;text-align:left}
+.relay{padding:clamp(22px,3vw,39px)}
+.eyeline{font-size:14px;color:var(--mint);letter-spacing:.01em}
+.relay h3,.desk h3{font-size:clamp(26px,2.45vw,38px);margin:16px 0 22px;letter-spacing:-.045em}
+.relay p,.desk p{font-size:17px;line-height:1.45;max-width:none;margin:16px 0 20px}
+.relay .pill,.desk .pill{width:100%;margin-top:12px;text-align:center}
+.quiet{min-height:44px;width:100%;margin-top:5px;color:var(--mint)}
+.miniMap .haMap{max-height:218px}
+.caseTitle{text-align:center}
+.deskBar{padding:10px 28px;background:#fff1;font-size:18px;font-weight:550;letter-spacing:-.03em}
+.deskBar button{font-size:14px;min-height:44px;font-weight:450}
+.progressCase{display:flex;gap:6px;margin:24px 4% 0;font-size:14px}
+.progressCase span{flex:1;color:#ffffffab;border-top:3px solid #fff2;padding-top:9px}
+.progressCase .past{color:white;border-color:var(--mint)}
+.caseBody{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;padding:4%;min-height:450px}
+.casePaper{background:linear-gradient(145deg,#fefcff,#eee8ff);border-radius:23px;color:#261842;padding:26px;box-shadow:0 15px 45px #1b0a3a42}
+.casePaper .eyeline{color:#604892}
+.casePaper h4{font-size:28px;letter-spacing:-.05em;margin:10px 0 16px}
+.boxGrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:18px}
+.boxGrid span{display:grid;place-items:center;background:#e2d5ff;border-radius:10px;color:#6e3cbc;aspect-ratio:1}
+.boxGrid .shortage{border:1px dashed #947db8;color:#b7a5d2;background:transparent}
+.boxGrid .held{opacity:.35}
+.pairLine{min-height:44px;font-size:16px;border-top:1px solid #9787b43b}
+.pairLine b{font-weight:550;text-align:right}
+.bubble,.replyText,.record{padding:20px;border-radius:20px;background:#e8cfff12;font-size:17px;line-height:1.48;margin-bottom:14px}
+.bubble b{display:block;color:var(--mint);font-weight:550;font-size:14px;margin-bottom:9px}
+.counter{padding:8px 0 20px;justify-content:center;gap:24px}
+.counter button{background:#fff2;border-radius:50%;width:48px;height:48px;font-size:24px}
+.counter strong{font-size:35px;min-width:2ch;text-align:center}
+.pickCase{padding:16px 18px;width:100%;margin:5px 0;text-align:left;background:#ffffff0d;border:1px solid #ffffff30;border-radius:18px}
+.record .pairLine:first-child{border:0}
+@media(max-width:900px){
+ .hospi #experiencia.trial,#equipo{display:flex;flex-direction:column;gap:22px;max-width:500px;text-align:center}
+ #experiencia.trial,#equipo{padding:88px 0 25px;min-height:auto}
+ .storycopy h2,.caseTitle h2{font-size:clamp(32px,8vw,45px);margin:9px 0}
+ .storycopy p{font-size:16px;margin:7px auto}
+ .visitor{min-height:0;border-radius:27px;padding:15px;text-align:left}
+ .categories button{min-height:94px}
+ .relay{width:100%}
+ .caseBody{display:block;padding:18px;min-height:0}
+ .desk{max-width:530px;margin:20px auto}
+ .casePaper{padding:15px}
+ .casePaper h4{font-size:22px;margin:6px 0 10px}
+ .deskBar{font-size:15px;padding:6px 14px}
+ .deskBar button{font-size:12px}
+ .pairLine{font-size:14px;min-height:32px}
+ .boxGrid{margin-bottom:9px;gap:4px}
+ .progressCase{font-size:clamp(10px,2.8vw,13px);margin:14px 12px 0;gap:4px}
+ .desk h3{font-size:23px;margin:16px 0 10px}
+ .bubble,.replyText,.record{padding:14px;font-size:15px;margin-bottom:6px}
+ .counter{padding-bottom:10px}
+}
+@media(max-width:365px){
+ .visitor{padding:12px;font-size:14px}
+ .haBar strong{gap:4px}.haBar .haBtn{padding-inline:9px}
+ .deskBar{font-size:13px}
+ .progressCase{font-size:9px}
+ .caseBody{padding:12px}
+ .relay .pill,.desk .pill{font-size:14px;padding-inline:12px}
+}
+.innovando #experiencia.trial{display:block}.hospi .device{align-self:center}.visitor button,.desk button,.relay button{touch-action:manipulation}
+@media(max-width:800px){
+ #experiencia.trial{padding-top:84px;gap:12px;justify-content:flex-start}
+ .trial .storycopy p,.trial .storycopy h2,.trial .caseTitle h2{display:none}
+ .trial small{font-size:14px}
+ .visitor{gap:7px}
+ .visitor h3{margin:5px 0 12px}
+ .categories{margin:12px 0;gap:8px}
+ .categories button,.categories button:last-child{min-height:82px;padding-block:10px}
+ .desk{margin-top:12px}
+}

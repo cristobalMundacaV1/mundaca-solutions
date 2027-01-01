@@ -12,7 +12,7 @@ export const contactSchema = z
     email: z.string().trim().toLowerCase().email("Ingresa un correo válido").max(160),
     phone: z.string().trim().max(40).optional().default(""),
     service: z.enum(contactServices),
-    timeline: z.enum(contactTimelines),
+    timeline: z.union([z.enum(contactTimelines), z.literal("Por definir")]),
     message: z.string().trim().min(12, "Cuéntanos un poco más sobre el desafío").max(3000),
     consent: z.literal(true, { error: "Debes aceptar la Política de Privacidad" }),
     website: z.string().trim().max(200).optional().default(""),

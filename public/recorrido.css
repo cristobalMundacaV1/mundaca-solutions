@@ -1,0 +1,50 @@
+*{box-sizing:border-box}
+body{margin:0;background:#130e1b;color:#fffaf7;font:16px "MDS Studio DM Sans",sans-serif}
+a,button{font:inherit;color:inherit;text-decoration:none;background:none;border:none;cursor:pointer}
+header,nav,.brand,.close,#rail{display:flex;align-items:center}
+header,nav{position:fixed;z-index:4;left:50%;transform:translateX(-50%);justify-content:space-between}
+header{width:min(88%,1340px);top:24px;padding:11px 15px 11px 26px;border-radius:64px;background:#281a2a62;backdrop-filter:blur(26px);border:1px solid #fff3}
+.brand{font-size:1.23rem;letter-spacing:-.052em;font-weight:600;gap:11px}
+.brand svg{width:34px}
+header span{position:absolute;left:50%;transform:translateX(-50%);font-size:.95rem}
+.close{border-radius:100%;background:#fff1;width:43px;height:43px;justify-content:center;border:1px solid #fff3}
+.close:hover{background:#fff3}
+nav{bottom:26px;gap:14px;background:#201821aa;backdrop-filter:blur(20px);border-radius:40px;padding:6px;border:1px solid #fff2}
+nav>button{font-size:.9rem;width:92px;padding:12px 0;border-radius:40px}
+nav>button:hover:enabled{background:#fff2}
+button:disabled{opacity:.35;cursor:default}
+#rail button{width:26px;height:40px;padding:0 3px;display:grid;align-items:center}
+#rail button:before{content:'';height:4px;border-radius:10px;background:#fff4}
+#rail button[aria-current=step]:before,#rail button:hover:before{background:white}
+.layer{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 54% 74% at 74% 49%,color-mix(in srgb,var(--tone) 56%,#160c20),transparent),radial-gradient(ellipse 65% 48% at 18% 104%,color-mix(in srgb,var(--tone) 20%,#110b1d),transparent)}
+.layer:last-child{background:radial-gradient(ellipse at 70% 46%,#cd6e48aa,transparent 36%),radial-gradient(ellipse at 89% 70%,#7748bfad,transparent 55%),#201729}
+.art{aspect-ratio:1;position:relative}
+.layer .art{position:absolute;width:min(45vw,69vh,710px);top:50%;left:73%;transform:translate(-50%,calc(-50% + var(--offset)*24%)) rotate(calc(var(--offset)*10deg))}
+.art img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;animation:float 6s ease-in-out infinite alternate}
+@keyframes float{to{translate:0 -2%}}
+.logo img:first-child{clip-path:polygon(0 0,50% 0,22% 100%,0 100%);transform:translate(calc(-65% * var(--split)),calc(33% * var(--split))) rotate(calc(-50deg * var(--split)))}
+.logo img:nth-child(2){clip-path:polygon(50% 0,78% 0,49% 100%,22% 100%);transform:translateY(calc(-72% * var(--split)))}
+.logo img:last-child{clip-path:polygon(78% 0,100% 0,100% 100%,49% 100%);transform:translateX(calc(60% * var(--split))) rotate(calc(58deg * var(--split)))}
+main{position:relative;margin:auto;width:min(88%,1340px)}
+section{min-height:100svh;display:flex;align-items:center;padding:125px 0 110px}
+.copy{width:49%;opacity:.78;transition:opacity .22s}
+section.active .copy{opacity:1}
+small{font-size:1.06rem;color:var(--tone);font-weight:550}
+h1,h2{font-size:clamp(3rem,5.15vw,5.25rem);font-weight:500;line-height:1.03;letter-spacing:-.064em;text-wrap:balance;margin:22px 0}
+p{font-size:clamp(1.08rem,1.45vw,1.35rem);line-height:1.5;letter-spacing:-.017em;color:#fffef2dc;max-width:39ch;margin:0}
+.note{margin-top:20px;font-size:1rem;color:#fffaeee0;max-width:48ch}
+.cta{display:inline-block;background:#fff8f3;color:#251625;border-radius:50px;margin-top:30px;padding:16px 30px;font-weight:550}
+.calc{display:grid;gap:12px;margin-top:26px;max-width:350px}
+output{font-size:1.28rem;color:var(--tone)}
+input{width:100%;accent-color:var(--tone);cursor:pointer}
+.mobile{display:none}
+@media(max-width:790px),(max-height:560px){
+header{width:92%;top:12px;padding:7px 9px 7px 16px}.brand{font-size:1rem;gap:8px}.brand svg{width:26px}.close{width:35px;height:35px}header span,.layer .art{display:none}
+nav{bottom:12px;width:min(94%,430px);gap:0;padding:3px}nav>button{width:23%;font-size:.82rem}#rail{width:54%}#rail button{width:11.11%;padding:0 2px}
+section{flex-direction:column;justify-content:center;text-align:center;gap:14px;padding:88px 0 90px}
+.mobile{display:block;width:min(70vw,32svh,320px)}
+.copy{width:100%}h1,h2{font-size:clamp(2rem,9vw,3.2rem);margin:12px 0}p,.note{font-size:1rem;margin:auto}.note{margin-top:12px;font-size:.93rem}
+small{font-size:.95rem}.cta,.calc{margin:18px auto 0}.cta{padding:13px 24px}
+.layer{background:radial-gradient(ellipse 82% 48% at 50% 27%,color-mix(in srgb,var(--tone) 46%,#180f22),transparent)}
+main{overflow:clip;width:100%;padding:0 6%}}
+@media(prefers-reduced-motion:reduce){.art img{animation:none}.copy{transition:none;opacity:1}}

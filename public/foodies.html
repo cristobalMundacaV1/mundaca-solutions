@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preload" as="image" href="foodies.webp" fetchpriority="high"><title>Foodies · Mundaca’s Solutions</title><meta name="description" content="Explora una venta en Foodies y descubre cómo se conectan pedidos, caja, inventario y compras en un restaurante."><link rel="stylesheet" href="font.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="idea.css"><link rel="stylesheet" href="foodies.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="turno.css"><link rel="canonical" href="https://mundacasolutions.com/foodies.html">
+<link rel="icon" href="/icon-192.png">
+<meta property="og:title" content="Foodies · Mundaca’s Solutions">
+<meta property="og:description" content="Explora una venta en Foodies y descubre cómo se conectan pedidos, caja, inventario y compras en un restaurante.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mundacasolutions.com/foodies.html">
+<meta property="og:image" content="https://mundacasolutions.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+</head><body><script src="motion.js"></script>
+<div class="ambience"></div>
+<header><a class="brand" href="./index.html#foodies" aria-label="Volver a Mundaca’s Solutions"><img class="signature foodies" src="foodies-logo.png" alt="Foodies"></a>
+<nav><a href="#inicio">Descubrir</a><a href="#experiencia">Experiencia</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a></nav>
+<button class="pill idea">Hablemos</button><button id="menu" aria-label="Menú" aria-expanded="false"><i></i><i></i></button></header>
+<main class="wrap">
+<section class="scene" id="inicio">
+<div><small>Foodies · Restaurantes</small><h1>Cada venta tiene algo que contarte.</h1><p>Toma el pedido, cobra y descubre qué ingredientes comprar para el próximo turno.</p><div class="buttons"><a class="pill" href="#experiencia">Tomar un pedido</a><a class="pill ghost" href="#planes">Ver planes</a></div></div>
+<img src="foodies.webp" style="aspect-ratio:1" fetchpriority="high" alt="Terminal de venta de cristal ámbar"></section>
+<section id="experiencia" aria-label="Simulación de una venta">
+<div class="narration">
+<small id="phase"></small>
+<h2 id="stageTitle"></h2><p id="hint"></p>
+<div class="route" aria-hidden="true"><span>Salón</span><span>Cocina</span><span>Caja</span><span>Venta</span></div>
+</div>
+<div class="device">
+<div class="screen">
+<div class="statusbar" aria-hidden="true">12:45<i></i><svg width="44" height="13" viewBox="0 0 44 13" fill="currentColor"><path d="M0 11V8h3v3zm5 0V6h3v5zm5 0V4h3v7zm5 0V1h3v10z"/><rect x="23" y="1" rx="2" width="18" height="10" stroke="currentColor" fill="none"/><rect x="25" y="3" rx="1" width="14" height="6"/><path d="M42 4h2v4h-2z"/></svg></div>
+<div class="appbar"><b>Foodies<span>.</span></b><span>Simulación</span><button id="again" aria-label="Reiniciar venta" title="Reiniciar venta">↺</button></div>
+<div id="ticket"></div>
+</div></div>
+</section>
+<section id="prevision">
+<div class="forecastCopy"><small>Foodies · Inventario</small><h2>Antes de que falten las papas.</h2>
+<p>Foodies revisa lo que vendiste el fin de semana pasado y te avisa qué comprar antes del próximo.</p></div>
+<div class="device"><div class="screen"><div class="statusbar" aria-hidden="true">12:45<i></i><svg width="44" height="13" viewBox="0 0 44 13" fill="currentColor"><path d="M0 11V8h3v3zm5 0V6h3v5zm5 0V4h3v7zm5 0V1h3v10z"/><rect x="23" y="1" rx="2" width="18" height="10" stroke="currentColor" fill="none"/><rect x="25" y="3" rx="1" width="14" height="6"/><path d="M42 4h2v4h-2z"/></svg></div>
+
+<div class="appbar"><b>Foodies<span>.</span></b><span>Simulación</span></div>
+<div class="supply"><div class="alertArt"><img src="compras.webp" alt=""></div>
+<div class="alertLabel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 1 21h22ZM12 9v5m0 2v2"/></svg>Stock insuficiente</div>
+<h3 id="risk"></h3><div class="basis">El finde pasado vendiste 30 Crazy Papas y 20 limonadas. Si se repite, te faltará lo siguiente.</div>
+<div class="buy"><b>Compra recomendada</b><div id="shopping" aria-live="polite"></div></div>
+<button id="breakdown" aria-pressed="false">Ver cálculo</button></div>
+</div></div></section>
+<section class="scene reverse" id="origen"><div><small>El origen de Foodies</small><h2>Tu negocio también debería dejarte vivir.</h2><p>Un amigo salía a comprar las bebidas. Cuando volvía, faltaba carne. Queríamos ahorrarle ese segundo viaje.</p><a href="./historia.html" class="pill ghost">Nuestra historia</a></div><img src="restaurante.webp" alt="El restaurante donde nació la idea de Foodies"></section>
+<section id="planes" class="wide"><small>Planes Foodies</small><h2>Elige tu plan.</h2>
+<details id="guide"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9ZM19 2v6m-3-3h6"/></svg>Ayúdame a elegir</summary>
+<div class="advisor">
+<h3 id="goal">¿Qué necesitas en tu local?</h3>
+<div class="tip">Puedes elegir varias opciones.</div>
+<div id="needs" role="group" aria-labelledby="goal"></div>
+<div class="match" hidden><div id="answer" role="status"></div><button class="pill" id="choose"></button></div>
+</div></details>
+<div id="cards"></div><div id="enterprise"></div></section>
+<section id="preguntas" class="wide"><small>Preguntas frecuentes</small><h2>De la carta al cierre de caja.</h2>
+<details><summary>¿Tengo que cargar toda la carta para probarlo?</summary><p>Basta con un plato. Cuéntanos qué lleva y cuánto usas por porción. En la demo puedes seguirlo desde la mesa hasta el cierre de caja.</p></details>
+<details><summary>¿En qué momento se descuentan los ingredientes?</summary><p>En la simulación, al cobrar. Si una porción lleva 730 g de papas y vendes dos, el inventario baja 1,46 kg.</p></details>
+<details><summary>¿Cómo sabe Foodies qué comprar para el fin de semana?</summary><p>Usa las ventas del fin de semana anterior como referencia. Calcula cuánto necesitas según tus recetas, resta lo que tienes y te muestra cuánto falta.</p></details>
+<details><summary>¿Qué revisamos antes del primer turno?</summary><p>Recorremos un pedido con tu equipo. Definimos quién toma la orden, qué recibe cocina y cómo se registra el pago en caja.</p></details>
+</section>
+<section class="scene" id="final"><div><small>Foodies · Mundaca’s Solutions</small><h2>¿Probamos con tu plato más vendido?</h2><div class="buttons"><a class="pill" id="direct" target="_blank" rel="noopener">WhatsApp</a><button class="pill ghost idea">Pedir una demo</button></div></div><img src="avion.webp" alt=""></section>
+</main><footer><div class="wrap legal"><a href="./index.html#foodies" class="backHome"><svg aria-hidden="true" viewBox="0 0 40 32" fill="currentColor"><path d="M0 32 5 15H14L9 32ZM12 32 21 1H30L21 32ZM24 32 30 11H39L33 32Z"/></svg>Volver a Mundaca’s Solutions</a><a href="#inicio">Volver al inicio</a></div></footer>
+<dialog id="conversation" aria-labelledby="question">
+<div class="letter">
+<div class="bar"><span class="brand"></span><button class="dismiss" aria-label="Cerrar y volver"><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.6"><path d="M3 3L15 15M3 15L15 3"/></svg></button></div>
+<div class="compose"><div class="writing"><div id="compose-step">
+<small>Foodies · Hablemos</small>
+<h2 id="question" tabindex="-1">¿Qué quieres<br>probar?</h2>
+<label for="message" id="prompt">Tu mensaje <em>· Opcional</em></label>
+<div class="note"><textarea id="message" maxlength="700" rows="3" data-hello="Hola, quiero una demo de Foodies para mi restaurante." placeholder="Por ejemplo, cómo controlar el stock de mi restaurante…"></textarea><span id="count" aria-hidden="true"></span></div>
+<div class="channels">
+<a id="whats" target="_blank" rel="noopener"><span>Conversar por WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+<button id="request"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m3 6 9 7 9-7"/></svg><span>Dejar una solicitud</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+</div></div>
+<form id="contact-step" hidden novalidate autocomplete="off">
+<button type="button" class="return">← Volver al mensaje</button>
+<h2 tabindex="-1" id="contact-title">¿Cómo podemos<br>contactarte?</h2>
+<details class="draft"><summary>Ver mi mensaje</summary><p></p></details><div class="fields">
+<label>Nombre<input required id="person" placeholder="Tu nombre" maxlength="90" aria-describedby="person-error"><span id="person-error"></span></label>
+<label>Correo electrónico<input required type="email" id="address" placeholder="nombre@ejemplo.cl" maxlength="160" aria-describedby="address-error"><span id="address-error"></span></label>
+</div><details class="extra"><summary>Teléfono y empresa · Opcional</summary><div class="fields"><label>Teléfono<input type="tel" id="phone" maxlength="24" placeholder="+56 9 1234 5678" aria-describedby="phone-error"><span id="phone-error"></span></label>
+<label>Empresa<input id="company" maxlength="120" placeholder="Nombre de la empresa"></label>
+</div></details>
+<div class="hint"><label><input type="checkbox" id="consent" required> Acepto la <a href="/privacidad" target="_blank" rel="noopener">Política de privacidad</a>.</label>
+<p id="send-error" role="alert"></p></div>
+<button class="pill" type="submit">Enviar solicitud</button>
+</form>
+<div id="finish-step" hidden>
+<small>Solicitud enviada</small>
+<h2 tabindex="-1" id="finish-title"></h2>
+<p>Gracias por escribirnos. Si prefieres continuar ahora, conversemos por WhatsApp.</p>
+<div class="send"><a id="real-chat" class="pill" target="_blank" rel="noopener">Abrir WhatsApp ↗</a><button class="pill ghost" id="review">Cerrar</button></div>
+</div></div>
+<div class="flight"><img src="avion.webp" alt=""></div></div></div></dialog>
+<script src="idea.js"></script><script src="planes.js"></script><script src="foodies.js"></script></body></html>

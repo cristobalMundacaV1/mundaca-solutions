@@ -1,0 +1,78 @@
+@media(prefers-reduced-motion:no-preference){
+body:not(:has(dialog[open])){overscroll-behavior-x:none}
+html:not(.paused) :is(button,.pill,.cta,.close,summary,.brand,nav a){
+ transition:background-color .22s,color .2s,box-shadow .24s,opacity .22s,scale .26s cubic-bezier(.2,.85,.24,1.5),translate .25s,transform .25s;
+ -webkit-tap-highlight-color:transparent
+}
+html:not(.paused) :is(button,.pill,.cta,.close,summary,.brand,nav a):active{scale:.945;transition-duration:.08s}
+@media(hover:hover){
+html:not(.paused) :is(.pill,.cta,.close,button:not(:disabled):not(#rail button)):hover{translate:0 -2px}
+html:not(.paused) .pill:not(.ghost):hover{box-shadow:0 7px 28px #ffbda437}
+html:not(.paused) summary:hover:after{scale:1.15}
+html:not(.paused) .dismiss:hover svg,html:not(.paused) .close:hover svg{rotate:90deg}
+}
+.dismiss svg,.close svg,summary:after{transition:rotate .28s,scale .23s}
+html:not(.paused) details[open] summary:after{rotate:180deg}
+html:not(.paused) dialog[open]:not(#conversation){animation:panelIn .33s cubic-bezier(.16,.8,.22,1)}
+html:not(.paused) dialog[open]::backdrop{animation:shadeIn .26s ease-out}
+html:not(.paused) #conversation[open]{animation:paperIn .36s cubic-bezier(.2,.72,.22,1)}
+html:not(.paused) #conversation[open] .flight img{animation:flyIn .72s cubic-bezier(.14,.75,.25,1),air 5s .72s ease-in-out infinite alternate}
+html:not(.paused) nav.show{animation:panelIn .22s ease-out}
+#rail button:before{transition:background-color .25s,scale .25s}
+#rail button[aria-current=step]:before{scale:1 1.55}
+@keyframes panelIn{from{opacity:0;transform:scale(.94) translateY(22px)}}
+@keyframes paperIn{from{opacity:0;transform:translateY(4vh)}}
+@keyframes shadeIn{from{opacity:0}}
+@keyframes flyIn{from{opacity:0;transform:translate(-32%,22%) scale(.72) rotate(-16deg)}}
+}
+.aurora-bridge{position:fixed;inset:0;z-index:9999;pointer-events:auto;overflow:hidden;isolation:isolate}
+.aurora-bridge div{position:absolute;inset:0;background:radial-gradient(ellipse at center,var(--light),transparent 64%),#160f1d}
+.aurora-bridge img{position:absolute;inset:0;margin:auto;width:min(61vw,43vh,470px);aspect-ratio:1;object-fit:contain;will-change:transform,opacity}
+html.crossing{overflow:clip}
+html.crossing body{pointer-events:none}
+/* Hold the Foodies composition until its artwork has a measurable box. */
+.food-arriving #inicio>img{animation:none;will-change:transform}
+.food-arriving #inicio small{display:inline-block}
+.food-arriving #inicio .buttons a{transition:none}
+.food-arriving #inicio{overflow:visible}
+.food-arriving body{overflow-x:clip}
+.food-arriving .aurora-bridge div{background:radial-gradient(ellipse at center,var(--light),transparent 64%),#160f1d}
+.food-arriving main{position:relative;z-index:1}#inicio.scene small{display:inline-block}
+/* Quarter waves meet with matching speed at the midpoint and zero at the turns. */
+@keyframes auroraFloat {
+ 0%,100%{transform:translate3d(0,0,0);animation-timing-function:cubic-bezier(.33333,0,.66667,.4764)}
+ 25%,75%{transform:translate3d(0,-1.9%,0);animation-timing-function:cubic-bezier(.33333,.5236,.66667,1)}
+ 50%{transform:translate3d(0,-3.8%,0);animation-timing-function:cubic-bezier(.33333,0,.66667,.4764)}
+}
+@media(prefers-reduced-motion:no-preference){
+ #crystal>div,.object>img,.scene>img,#stage .art:not(.logo)>img,.mobile .art:not(.logo)>img{
+  animation:auroraFloat 6.8s linear infinite;will-change:transform;backface-visibility:hidden
+ }
+ #crystal>div{animation-duration:7.6s}
+ .scene.reverse>img,.product:nth-child(even) .object>img{animation-delay:-1.65s}
+ #stage .logo,.mobile .logo{animation:auroraFloat 7.6s linear infinite}
+ #stage .logo img,.mobile .logo img{animation:none}
+ .food-arriving #inicio>img{animation:none}
+ html:not(.paused) #conversation[open] .flight img{animation:flyIn .72s cubic-bezier(.14,.75,.25,1),auroraFloat 6.8s .72s linear infinite;will-change:transform}
+ .paused #crystal>div,.paused .object>img,.paused .flight img{animation-play-state:paused}
+}
+@media(prefers-reduced-motion:reduce){
+ #crystal>div,.object>img,.scene>img,.flight img,.art img{animation:none}
+}
+
+/* Float the rasterized artwork without a second full-size filter surface. */
+#crystal>div,.object>img,.scene>img,.shards{filter:none}
+.shards img{filter:hue-rotate(var(--hue)) saturate(.8)}
+@media(prefers-reduced-motion:no-preference){
+ .object>.shards{animation:auroraFloat 8.4s -2s linear infinite}
+ .paused .object>.shards{animation-play-state:paused}
+ .product.distant .object>img,.product.distant .shards,.scene.distant>img,
+ #crystal.distant>div,#sun.distant::before,#sun.distant::after{
+  animation-play-state:paused!important;will-change:auto
+ }
+}
+
+html.returning{scroll-behavior:auto!important;scroll-padding-top:0!important}
+.returning .object>img{animation-play-state:paused!important}
+/* Anchor the product entrance to the document even during compositor-only scrolling. */
+html.food-arriving .aurora-bridge{position:absolute;bottom:auto;height:100vh;height:100dvh;pointer-events:none;overflow-anchor:none}

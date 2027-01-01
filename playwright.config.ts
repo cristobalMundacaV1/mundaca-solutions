@@ -9,19 +9,22 @@ const port = Number(process.env.E2E_PORT ?? 3200);
 
 export default defineConfig({
   testDir: "./e2e",
+  ...(process.env.LEGACY_HOME === "1"
+    ? { testIgnore: "**/aurora.spec.ts" }
+    : { testMatch: "**/aurora.spec.ts" }),
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: 0,
   reporter: [["list"]],
   use: {
-    baseURL: `http://localhost:${port}`,
+    baseURL: `http://127.0.0.1:${port}`,
     trace: "retain-on-failure",
     // Animations (reveal, page entrance) would make measurements and axe contrast checks race the clock.
     reducedMotion: "reduce",
   },
   webServer: {
-    command: `npx next start -p ${port}`,
-    url: `http://localhost:${port}`,
+    command: `npx next start -H 127.0.0.1 -p ${port}`,
+    url: `http://127.0.0.1:${port}`,
     reuseExistingServer: false,
     timeout: 120_000,
   },
