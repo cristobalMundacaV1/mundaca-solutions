@@ -22,6 +22,11 @@ for (const route of ROUTES) {
 test.describe("home grids are paired and equal-height", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/");
+    // The streamed home can be in a hidden Suspense container at load.
+    // Measure only the revealed layout with its final font metrics.
+    await expect(page.locator("#inicio")).toBeVisible();
+    await expect(page.locator("#productos > div > ul")).toBeVisible();
+    await page.evaluate(() => document.fonts.ready.then(() => true));
   });
 
   test("productos propios: two cards per row, same height, same top", async ({ page }, info) => {
