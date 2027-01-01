@@ -121,6 +121,11 @@ test("short Firefox-sized viewport keeps complete sections and expanded controls
         });
       });
       expect(visible, slug + " " + id).toBe(true);
+      if (id === "prevision") {
+        await section.locator("#breakdown").click();
+        const box = await section.locator(".device").boundingBox();
+        expect(box!.y + box!.height).toBeLessThan(554);
+      }
       if (id === "ciclo") {
         for (const button of await section.locator(".chapter button").all()) {
           await button.click();

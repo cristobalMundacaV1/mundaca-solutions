@@ -150,6 +150,8 @@
   .supply h3 { font-size:22px }
   .supply .line { min-height:27px }
   .supply .alertArt { height:58px }
+  #prevision.expanded .alertArt { display:none }
+  #prevision.expanded .alertLabel { margin-top:8px }
   .visitor .categories svg { width:32px!important;height:32px!important;padding:5px }
   #experiencia .visitor:not(.bigger) { font-size:15px;gap:6px;padding:12px 15px }
   .visitor .categories { margin:8px 0;gap:6px }
