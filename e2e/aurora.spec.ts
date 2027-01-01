@@ -85,10 +85,14 @@ for (const [width, height] of [[1280, 574], [1366, 650]]) {
         document.querySelector("#experiencia")!.scrollIntoView({ behavior: "instant" });
       });
       const panel = page.locator("#experiencia :is(.workspace,.desk,.device)").first();
-      const action = { "carbono-zero": "#next", foodies: "#send", innovandotp: ".caseBody .pill" }[slug];
-      const steps = slug === "carbono-zero" ? 5 : action ? 4 : 1;
-      for (let step = 1; step <= steps; step++) {
-        if (step > 1) await page.locator(action!).first().click();
+      const actions = {
+        "carbono-zero": ["#next", "#next", "#next", "#next"],
+        foodies: ["#send", "#send", "#send"],
+        innovandotp: [".caseBody .pill", ".caseBody .pill", ".caseBody .pill"],
+        hospiamigo: ["[data-do=cat0]", ".sheet .pick", "[data-do=from0]", ...Array(3).fill("[data-do=forward]")],
+      }[slug]!;
+      for (let step = 1; step <= actions.length + 1; step++) {
+        if (step > 1) await page.locator(actions[step - 2]).first().click();
         await expect.poll(() => panel.evaluate(el => {
           const rect = el.getBoundingClientRect();
           const nav = document.querySelector("header")!.getBoundingClientRect();
