@@ -406,20 +406,20 @@
 }
 
 @media (min-width: 62rem) and (max-height: 56.25rem) {
-  .headerInner {
+  :global(body:not(:has(#inicio[aria-labelledby="hero-title"]))) .headerInner {
     min-height: 3.875rem;
   }
 
-  .logo img {
+  :global(body:not(:has(#inicio[aria-labelledby="hero-title"]))) .logo img {
     height: 2.15rem;
   }
 
-  .fab {
+  :global(body:not(:has(#inicio[aria-labelledby="hero-title"]))) .fab {
     padding: 0.75rem;
     right: 0.75rem;
   }
 
-  .fabLabel {
+  :global(body:not(:has(#inicio[aria-labelledby="hero-title"]))) .fabLabel {
     display: none;
   }
 }
