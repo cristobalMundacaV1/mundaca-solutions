@@ -9,10 +9,11 @@ afterEach(() => {
   send.mockReset();
 });
 
-async function submit() {
+async function submit(mailConfigured = true) {
   for (const key of ["RESEND_API_KEY", "CONTACT_FROM_EMAIL", "CONTACT_TO_EMAIL", "SUPABASE_SERVICE_ROLE_KEY"]) {
     vi.stubEnv(key, "test");
   }
+  if (!mailConfigured) vi.stubEnv("RESEND_API_KEY", "");
   vi.stubEnv("SUPABASE_URL", "https://example.invalid");
   vi.stubEnv("SUPABASE_LEADS_TABLE", "landing_leads");
   return POST(new Request("http://localhost/api/contact", {
@@ -47,4 +48,18 @@ test("both channels unavailable means no receipt or false confirmation", async (
   send.mockResolvedValue({ error:{} });
   expect((await submit()).status).toBe(502);
   expect(send).toHaveBeenCalledTimes(1);
+});
+
+test("a missing email key still allows a confirmed Supabase insert", async () => {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json([{ id: "87654321-1234-4567-a321-0123456789ab" }])));
+  expect(await (await submit(false)).json()).toEqual({
+    ok: true, stored: true, reference: "87654321", notified: false, confirmationAccepted: false,
+  });
+  expect(send).not.toHaveBeenCalled();
+});
+
+test("absent email credentials and storage never show a successful submission", async () => {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status: 401 })));
+  expect((await submit(false)).status).toBe(503);
+  expect(send).not.toHaveBeenCalled();
 });

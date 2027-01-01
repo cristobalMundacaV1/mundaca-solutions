@@ -228,7 +228,9 @@ async function storeLead(data: ContactInput) {
   const table = /^[a-zA-Z0-9_]+$/.test(configuredTable) ? configuredTable : "landing_leads";
 
   if (!url || !serviceRoleKey) {
-    console.error("Lead storage is not configured");
+    console.error("Missing storage environment variables:", [
+      !url && "SUPABASE_URL", !serviceRoleKey && "SUPABASE_SERVICE_ROLE_KEY",
+    ].filter(Boolean).join(", "));
     return null;
   }
 
@@ -306,8 +308,24 @@ export async function POST(request: Request) {
     const from = process.env.CONTACT_FROM_EMAIL;
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://mundacasolutions.com";
 
+    // An INSERT returning its generated ID confirms persistence. Preserve email
+    // as a fallback when storage is unavailable, without claiming a database receipt.
+    const leadId = await storeLead(payload).catch(() => {
+      console.error("Lead storage request failed");
+      return null;
+    });
+    const reference = leadId ? leadId.slice(0, 8).toUpperCase() : null;
+
     if (!apiKey || !to || !from) {
-      console.error("Missing RESEND_API_KEY, CONTACT_TO_EMAIL or CONTACT_FROM_EMAIL");
+      const missing = [
+        !apiKey && "RESEND_API_KEY",
+        !to && "CONTACT_TO_EMAIL",
+        !from && "CONTACT_FROM_EMAIL",
+      ].filter(Boolean);
+      console.error("Missing contact environment variables:", missing.join(", "));
+      if (leadId) {
+        return json({ ok: true, reference, stored: true, notified: false, confirmationAccepted: false });
+      }
       return json({ message: "El formulario no está disponible temporalmente. Escríbenos por WhatsApp." }, 503);
     }
 
@@ -331,13 +349,6 @@ export async function POST(request: Request) {
     const whatsappUrl = whatsappNumber ? `https://wa.me/${whatsappNumber}` : "";
     const resend = new Resend(apiKey);
 
-    // An INSERT returning its generated ID confirms persistence. Preserve email
-    // as a fallback when storage is unavailable, without claiming a database receipt.
-    const leadId = await storeLead(payload).catch(() => {
-      console.error("Lead storage request failed");
-      return null;
-    });
-    const reference = leadId ? leadId.slice(0, 8).toUpperCase() : null;
     const suffix = reference ? ` [MS-${reference}]` : "";
     const admin = await resend.emails.send({
       from, to, replyTo: payload.email,
