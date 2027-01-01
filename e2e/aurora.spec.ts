@@ -56,3 +56,20 @@ for (const path of ["/", "/foodies.html"]) {
     expect(contactSchema.parse(requests[1]).message).toContain("mi restaurante");
   });
 }
+
+test("compact laptop layout keeps the product and form actions in view", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 574 });
+  await page.goto("/");
+  await expect(page).toHaveTitle("Mundaca’s Solutions");
+  await expect(page.locator('link[rel=icon]')).toHaveAttribute("href", "/isotipo.svg");
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    document.querySelector("#innovando")!.scrollIntoView({behavior:"instant"});
+  });
+  await expect(page.locator("#innovando .object")).toBeInViewport({ratio: 1});
+  await expect(page.locator("#innovando .discover")).toBeInViewport({ratio: 1});
+  await page.locator("#contacto .idea").click();
+  await page.locator("#message").fill("Consulta desde laptop");
+  await page.locator("#request").click();
+  await expect(page.locator("#contact-step button[type=submit]")).toBeInViewport({ratio: 1});
+});

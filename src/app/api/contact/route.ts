@@ -1,4 +1,4 @@
-import { after, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { z } from "zod";
 import { contactSchema, type ContactInput } from "@/lib/contact-schema";
@@ -227,15 +227,19 @@ async function storeLead(data: ContactInput) {
   const configuredTable = process.env.SUPABASE_LEADS_TABLE || "landing_leads";
   const table = /^[a-zA-Z0-9_]+$/.test(configuredTable) ? configuredTable : "landing_leads";
 
-  if (!url || !serviceRoleKey) return;
+  if (!url || !serviceRoleKey) {
+    console.error("Lead storage is not configured");
+    return null;
+  }
 
-  const response = await fetch(`${url.replace(/\/$/, "")}/rest/v1/${table}`, {
+  const response = await fetch(`${url.replace(/\/$/, "")}/rest/v1/${table}?select=id`, {
     method: "POST",
+    signal: AbortSignal.timeout(4500),
     headers: {
       apikey: serviceRoleKey,
       Authorization: `Bearer ${serviceRoleKey}`,
       "Content-Type": "application/json",
-      Prefer: "return=minimal",
+      Prefer: "return=representation",
     },
     body: JSON.stringify({
       name: data.name,
@@ -253,8 +257,15 @@ async function storeLead(data: ContactInput) {
   });
 
   if (!response.ok) {
-    console.error("Supabase lead storage failed", await response.text());
+    console.error("Supabase lead storage failed", response.status);
+    return null;
   }
+  const result = z.array(z.object({ id: z.uuid() })).length(1).safeParse(await response.json());
+  if (!result.success) {
+    console.error("Supabase did not confirm a single lead ID");
+    return null;
+  }
+  return result.data[0]!.id;
 }
 
 export async function POST(request: Request) {
@@ -320,49 +331,39 @@ export async function POST(request: Request) {
     const whatsappUrl = whatsappNumber ? `https://wa.me/${whatsappNumber}` : "";
     const resend = new Resend(apiKey);
 
-    const adminEmail = await resend.emails.send({
-      from,
-      to,
-      replyTo: payload.email,
-      subject: `Nueva reunión — ${payload.company} · ${payload.service}`,
+    // An INSERT returning its generated ID confirms persistence. Preserve email
+    // as a fallback when storage is unavailable, without claiming a database receipt.
+    const leadId = await storeLead(payload).catch(() => {
+      console.error("Lead storage request failed");
+      return null;
+    });
+    const reference = leadId ? leadId.slice(0, 8).toUpperCase() : null;
+    const suffix = reference ? ` [MS-${reference}]` : "";
+    const admin = await resend.emails.send({
+      from, to, replyTo: payload.email,
+      subject: `Nueva solicitud${suffix} — ${payload.company} · ${payload.service}`,
       html: adminTemplate({ ...safe, submittedAt, whatsappUrl }),
-      text: `Nueva oportunidad comercial\n\nEmpresa: ${payload.company}\nContacto: ${payload.name}\nCorreo: ${payload.email}\nTeléfono: ${payload.phone || "No informado"}\nServicio: ${payload.service}\nInicio: ${payload.timeline}\n\n${payload.message}`,
-    });
-
-    if (adminEmail.error) {
-      console.error("Resend admin email failed", adminEmail.error);
-      return json({ message: "No fue posible enviar la solicitud. Intenta nuevamente." }, 502);
+      text: `Nueva solicitud${suffix}\nEmpresa: ${payload.company}\nContacto: ${payload.name}\nCorreo: ${payload.email}\nTeléfono: ${payload.phone || "No informado"}\nServicio: ${payload.service}\nInicio: ${payload.timeline}\n\n${payload.message}`,
+    }).catch(() => null);
+    const notified = Boolean(admin?.data?.id);
+    if (!notified) {
+      console.error("Resend did not acknowledge the internal notification");
+      if (!leadId) {
+        return json({ message: "No pudimos confirmar la solicitud. Escríbenos por WhatsApp." }, 502);
+      }
     }
+    const receipt = await resend.emails.send({
+      from, to: payload.email,
+      subject: `Recibimos tu solicitud${suffix} — Mundaca's Solutions`,
+      html: customerTemplate({
+        name: safe.name, company: safe.company, service: safe.service, siteUrl,
+      }),
+      text: `Hola ${payload.name},\n\nRecibimos tu solicitud${suffix}. Te contactaremos personalmente.\n\nMundaca's Solutions`,
+    }).catch(() => null);
+    const confirmationAccepted = Boolean(receipt?.data?.id);
+    if (!confirmationAccepted) console.error("Resend did not acknowledge the customer confirmation");
 
-    after(async () => {
-      const [confirmationResult, storageResult] = await Promise.allSettled([
-        resend.emails.send({
-          from,
-          to: payload.email,
-          subject: "Recibimos tu solicitud — Mundaca's Solutions",
-          html: customerTemplate({
-            name: safe.name,
-            company: safe.company,
-            service: safe.service,
-            siteUrl,
-          }),
-          text: `Hola ${payload.name},\n\nRecibimos la solicitud de ${payload.company}. Te contactaremos personalmente para coordinar una reunión.\n\nMundaca's Solutions`,
-        }),
-        storeLead(payload),
-      ]);
-
-      if (confirmationResult.status === "rejected") {
-        console.error("Resend confirmation email failed", confirmationResult.reason);
-      } else if (confirmationResult.value.error) {
-        console.error("Resend confirmation email failed", confirmationResult.value.error);
-      }
-
-      if (storageResult.status === "rejected") {
-        console.error("Supabase lead storage failed", storageResult.reason);
-      }
-    });
-
-    return json({ ok: true });
+    return json({ ok: true, reference, stored: Boolean(leadId), notified, confirmationAccepted });
   } catch (error) {
     if (error instanceof SyntaxError) {
       return json({ message: "La solicitud contiene datos inválidos." }, 400);
