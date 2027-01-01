@@ -50,7 +50,9 @@ html.crossing body{pointer-events:none}
  }
  #crystal>div{animation-duration:7.6s}
  .scene.reverse>img,.product:nth-child(even) .object>img{animation-delay:-1.65s}
- #stage .logo,.mobile .logo{animation:auroraFloat 7.6s linear infinite}
+ /* Keep the positioning transform of the final story layer intact. */
+ @keyframes storyFloat { to { translate:0 -3.8% } }
+ #stage .logo,.mobile .logo{animation:storyFloat 3.8s ease-in-out infinite alternate}
  #stage .logo img,.mobile .logo img{animation:none}
  .food-arriving #inicio>img{animation:none}
  html:not(.paused) #conversation[open] .flight img{animation:flyIn .72s cubic-bezier(.14,.75,.25,1),auroraFloat 6.8s .72s linear infinite;will-change:transform}

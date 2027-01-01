@@ -66,3 +66,16 @@ textarea {
 [id] {
   scroll-margin-top: 5.5rem;
 }
+
+/* Short laptop viewports need a clear side lane for the floating contact link. */
+@media (min-width: 62rem) and (max-height: 56.25rem) {
+  :root {
+    --container-max: min(72rem, 92vw);
+    --gutter: 2rem;
+    --section-space: clamp(2.75rem, 8svh, 4.5rem);
+  }
+
+  html {
+    scroll-padding-top: 5rem;
+  }
+}

@@ -310,3 +310,41 @@ document.addEventListener('DOMContentLoaded',()=>{
  },{rootMargin:'150px 0px'})
  document.querySelectorAll('.product .object,.scene>img').forEach(el=>nearby.observe(el))
 })
+
+// A floating menu must not obscure the content when a wheel or trackpad
+// stops partway through a scene. Keep native scrolling and keyboard focus.
+document.addEventListener('DOMContentLoaded',()=>{
+ const header=document.querySelector('body > header:has(nav)')
+ if(!header)return
+ const laptop=matchMedia('(min-width:901px) and (max-height:900px)')
+ const sections=Array.from(document.querySelectorAll('main section'))
+ let frame=0
+ function update(){
+  frame=0
+  const edge=header.offsetTop+header.offsetHeight+10
+  const reading=laptop.matches && scrollY>0 && sections.some(section=>{
+   const rect=section.getBoundingClientRect()
+   if(rect.top>=edge || rect.bottom<=0)return false
+   const content=section.querySelectorAll(':scope > :not(.hero,.life),:scope > :is(.hero,.life) > *')
+   return Array.from(content).some(el=>{
+    const box=el.getBoundingClientRect()
+    return box.height>0 && box.top<edge && box.bottom>0
+   })
+  })
+  header.classList.toggle('reading',reading)
+ }
+ function schedule(){
+  if(!frame)frame=requestAnimationFrame(update)
+ }
+ let peek=false
+ // Moving to the top edge deliberately brings the menu back.
+ addEventListener('pointermove',e=>{
+  if(e.clientY<=6){peek=true;header.classList.remove('reading')}
+  else if(e.clientY>90 && peek){peek=false;schedule()}
+ },{passive:true})
+ addEventListener('scroll',schedule,{passive:true})
+ addEventListener('resize',schedule)
+ const observer=new ResizeObserver(schedule)
+ sections.forEach(section=>observer.observe(section))
+ update()
+})

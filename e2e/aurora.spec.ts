@@ -102,3 +102,47 @@ for (const [width, height] of [[1280, 574], [1366, 650]]) {
     }
   });
 }
+
+test("short Firefox-sized viewport keeps complete sections and expanded controls clear", async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  await page.setViewportSize({ width: 1280, height: 574 });
+  for (const slug of pages.slice(0, 4)) {
+    await page.goto("/" + slug + ".html");
+    await page.evaluate(() => document.fonts.ready);
+    for (const section of await page.locator("main > section").all()) {
+      const id = await section.getAttribute("id");
+      await section.evaluate(el => el.scrollIntoView({behavior:"instant"}));
+      await expect(page.locator("header")).not.toHaveClass(/reading/);
+      const visible = await section.evaluate(el => {
+        const nav = document.querySelector("header")!.getBoundingClientRect();
+        return Array.from(el.querySelectorAll(":scope > :not(.life,#enterprise),.life > *")).every(child => {
+          const r = child.getBoundingClientRect();
+          return !r.height || (r.top >= nav.bottom + 8 && r.bottom <= innerHeight - 10);
+        });
+      });
+      expect(visible, slug + " " + id).toBe(true);
+      if (id === "ciclo") {
+        for (const button of await section.locator(".chapter button").all()) {
+          await button.click();
+          await expect(section.locator("#chapters")).toBeInViewport({ratio:1});
+          await expect(section.locator("h2")).toBeInViewport({ratio:1});
+        }
+        await page.evaluate(() => scrollBy({top:85,behavior:"instant"}));
+        await expect(page.locator("header")).toHaveCSS("opacity", "0");
+      }
+      if (id === "preguntas") {
+        await section.locator("summary").last().click();
+        await expect(section.locator("details").last()).toBeInViewport({ratio:1});
+      }
+    }
+  }
+});
+
+test("the animated story logo stays in its column at laptop height", async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  await page.setViewportSize({width:1280,height:574});
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.goto("/historia.html");
+  await page.locator("main section").last().evaluate(el => el.scrollIntoView({behavior:"instant"}));
+  await expect(page.locator("#stage .layer:last-child .logo")).toBeInViewport({ratio:1});
+});
