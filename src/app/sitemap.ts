@@ -5,7 +5,7 @@ import { solutions } from "@/content/solutions";
 
 type Entry = MetadataRoute.Sitemap[number];
 
-/** The 11 published routes: home, products index + hubs, three solutions, and the four support pages. */
+/** Aurora and the existing commercial and legal pages. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
   const entry = (path: string, changeFrequency: Entry["changeFrequency"], priority: number): Entry => ({
@@ -17,6 +17,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     entry("", "monthly", 1),
+    ...(process.env.LEGACY_HOME === "1" ? [] :
+      ["historia", "foodies", "carbono-zero", "hospiamigo", "innovandotp"].map(
+        (slug) => entry(`/${slug}.html`, "monthly", 0.8)
+      )),
     entry("/productos", "monthly", 0.9),
     ...productSlugs.map((slug) => entry(`/productos/${slug}`, "monthly", 0.8)),
     ...solutions.map((solution) => entry(`/soluciones/${solution.slug}`, "monthly", 0.7)),

@@ -1,4 +1,18 @@
-# Mundaca's Solutions — Landing corporativa
+# Mundaca’s Solutions · Aurora R23
+
+La portada de producción sirve `public/index.html` mediante una reescritura de Next.js antes de resolver las rutas. La copia proviene del frontend publicado de [Aurora R23](https://mundacas-solutions-aurora.gloriouswillow2049.chatgpt.site/). Conserva sus rutas relativas, imágenes, tipografía, animaciones y simulaciones. Se quitó el script de Cloudflare del alojamiento original.
+
+## Desarrollo y despliegue
+
+Usa Node 22 y ejecuta `npm ci`, `npm run check`, `npx playwright install chromium` y `npm run test:e2e`. Sirve con `npm run start` o usa `npm run dev` durante el desarrollo. Vercel debe compilar la aplicación Next.js desde la raíz de la rama master. Mantén LEGACY_HOME sin definir para servir Aurora. El directorio public por sí solo no incluye la API.
+
+- Las páginas de Aurora son /, /historia.html, /carbono-zero.html, /foodies.html, /hospiamigo.html e /innovandotp.html. Las rutas de soporte, soluciones, productos y legales existentes siguen disponibles.
+- Inicio y Foodies envían solicitudes con consentimiento a /api/contact. La API acepta la solicitud tras la respuesta de Resend al correo interno. La confirmación al visitante y la persistencia opcional en Supabase ocurren después. Una confirmación en la interfaz no garantiza entrega en bandeja ni almacenamiento. WhatsApp sigue disponible.
+- Verifica en Vercel RESEND_API_KEY, CONTACT_FROM_EMAIL, CONTACT_TO_EMAIL y NEXT_PUBLIC_SITE_URL. No guardes secretos en Git. Los tests interceptan el envío y no comprueban credenciales de producción.
+- Para volver a la portada anterior, define LEGACY_HOME=1 y recompila. Para revertir toda la entrega, restaura el despliegue anterior en Vercel. El commit de referencia previo es 5d998a74af7b2f56b020f4e54f81ab3a3ba257fe.
+- Las pruebas de navegador usan la suite de Aurora por defecto. Con LEGACY_HOME=1 en compilación y pruebas se ejecuta la suite anterior. Las siguientes notas describen la implementación previa y los servicios compartidos.
+
+## Landing corporativa anterior
 
 Sitio corporativo construido con Next.js 16 (App Router, componentes de servidor por defecto), TypeScript estricto, CSS Modules + tokens, Resend y almacenamiento opcional de leads en Supabase. Sigue el estándar web premium de la agencia: ver `docs/ART_DIRECTION_GUIDE.md` (marca, paleta, tipografía, composición) y `docs/MACROFASE_ESTANDAR.md` (estado de la remodelación).
 

@@ -1,0 +1,64 @@
+.hospi body{--mint:#a2efff;--ink:#081e35;--light:#12679a;--deep:#081320;--middle:#183b64;--accent:#70e2ff}
+.innovando body{--mint:#dbc6ff;--ink:#291547;--light:#6535ac;--deep:#110d20;--middle:#452766;--accent:#c4a3ff}
+body{background:var(--deep)}
+.ambience{background:radial-gradient(ellipse at 18% 110%,var(--middle),transparent 65%),var(--deep)}
+.ambience:after{background:radial-gradient(ellipse 64vw 70% at 50% 48%,var(--light),transparent 94%)}
+.ambience:before{background:radial-gradient(ellipse at 70% 60%,#543882,transparent 70%)}
+header{background:color-mix(in srgb,var(--deep) 46%,transparent)}
+small,.planCard li:before,#answer,.tip{color:var(--mint)}
+#inicio h1{font-size:clamp(48px,5.5vw,94px)}
+#inicio img{view-transition-name:none}
+.featured{background:linear-gradient(145deg,var(--light),var(--middle));border-color:var(--mint);box-shadow:0 15px 48px #07091755}
+.planCard:not(.featured),.advisor,.lens,.workspace{background:linear-gradient(142deg,#ffffff16,#ffffff04),color-mix(in srgb,var(--deep) 76%,transparent)}
+.planCard.matched{box-shadow:0 0 28px #ffffff22;border-color:var(--mint)}
+#needs [aria-pressed=true],#needs button:hover,#guide summary:hover,#roles [aria-pressed=true]{border-color:var(--mint);background:#ffffff1a;color:white}
+#needs [aria-pressed=true] i:before{border-color:var(--ink)}
+#visual{display:flex;flex-direction:column;justify-content:center;padding:26px;min-width:0;background:radial-gradient(ellipse at 35% 42%,var(--light),transparent 90%)}
+.mapTitle,.mapKey,.option,.controls,.orderTop,.orderLine{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mapTitle{margin-bottom:16px;font-size:21px;font-weight:550}
+.mapTitle span,.mapKey{font-size:14px;color:#dcf6ff}
+.mapKey{margin-top:14px}
+.mapKey span{color:#fffC}
+#visual>svg{width:100%;max-height:340px}
+#visual text{font:600 14px "MDS Studio DM Sans",sans-serif;fill:#163754;text-anchor:middle}
+.path{fill:none;stroke:#136ae4;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}
+@media(prefers-reduced-motion:no-preference){.path{animation:trace .8s ease-out both}}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+#decision small{font-size:14px}
+.option{background:#ffffff0a;border:1px solid #fff3;border-radius:18px;min-height:56px;padding:13px 18px;margin:5px 0;text-align:left;font-size:17px;line-height:1.26}
+.option span,.soft{color:var(--mint);font-size:15px}
+.option:hover{background:#fff2;border-color:var(--mint)}
+.soft{min-height:46px;padding:5px 0}
+.controls{margin-top:6px}
+.arrived{background:#beffe6;color:#116946;border-radius:50%;font-size:52px;width:86px;height:86px;display:grid;place-items:center;margin:8px 0}
+.order{width:100%;max-width:390px;background:linear-gradient(150deg,#fff,#eee7ff);color:#241641;border-radius:28px;padding:26px;align-self:center;box-shadow:0 20px 40px #25094444}
+.orderTop{font-size:13px;color:#6a5190;font-weight:600}
+.orderTop span{background:#e9ddff;border-radius:30px;padding:7px 12px}
+.order h4{font-size:28px;letter-spacing:-.05em;margin:18px 0}
+.packs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:16px}
+.packs div{display:grid;place-items:center;border-radius:11px;background:#e9dfff;padding:6px}
+.packs .missing{border:1.5px dashed #9282ac;background:none}
+.packs svg{max-height:42px;width:100%}
+.orderLine{border-top:1px solid #4328661c;padding:9px 0}
+.orderLine:last-child{color:#6334a5}
+#equipo{gap:4%}
+@media(max-width:800px){
+ #inicio h1{font-size:clamp(33px,9.7vw,58px)}
+ #visual{padding:12px 15px}
+ .topline{font-size:13px}
+ #reset{padding:0;font-size:12px}
+ #visual>svg{height:clamp(145px,26svh,244px)}
+ .mapTitle{font-size:16px;margin-bottom:6px}
+ .mapTitle span,.mapKey{font-size:12px}
+ .mapKey{margin-top:6px}
+ .order{padding:14px 18px;border-radius:18px}
+ .order h4{margin:6px 0;font-size:21px}
+ .orderLine{padding:4px 0;font-size:14px}
+ .packs{grid-template-columns:repeat(6,1fr);gap:4px;margin:9px 0}
+ .packs div{padding:2px;border-radius:6px}
+ .packs svg{max-height:30px}
+ .option{min-height:49px;font-size:16px;padding:10px 13px}
+ #decision .pill{margin-top:8px}
+ #decision h3{font-size:24px}
+ .orderTop{font-size:12px}
+}

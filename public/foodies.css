@@ -1,0 +1,53 @@
+body{background:#170e13}
+.ambience,.ambience:before{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.ambience{background:radial-gradient(ellipse at 32% 110%,#5a2525,transparent 65%),#160e16}
+.ambience{overflow:hidden}
+.ambience:after{content:"";position:absolute;inset:0 -11%;background:radial-gradient(ellipse 65vw 72% at 50% 48%,#ab4b16,transparent 92%);transform:translate3d(var(--light-x,25vw),0,0);will-change:transform}
+.ambience:before{z-index:1;content:"";background:radial-gradient(ellipse at 65% 63%,#7734b7,transparent 70%);opacity:var(--violet)}
+header{background:#301a1c6e}
+.scene,.wide{padding:125px 0 85px;scroll-margin:0;min-height:100svh;display:flex;justify-content:space-between;align-items:center}
+.scene>div{width:51%}
+.scene>img{width:44%;animation:levitate 6s ease-in-out infinite alternate;filter:drop-shadow(0 30px 42px #1f051552)}
+#inicio img{view-transition-name:foodies}
+.reverse{flex-direction:row-reverse}
+small{color:#ffdbac;font-size:1.05rem}
+h1,h2{font-size:clamp(3.2rem,5.6vw,5.7rem);text-wrap:balance;margin:20px 0 32px}
+h1{font-size:clamp(3.5rem,6vw,6rem)}
+p{max-width:33ch}
+.glass{background:linear-gradient(120deg,#ffffff19,#ffffff09);border:1px solid #ffffff30;backdrop-filter:blur(22px);border-radius:30px;padding:clamp(20px,2.5vw,40px)}
+.glass p{margin:16px 0 24px;font-size:1.1rem}
+.row,.glass label{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.row+.row{border-top:1px solid #fff2}
+#units{display:flex;align-items:center;gap:18px}
+#units button{border-radius:50%;width:42px;height:42px;background:#fff2;font-size:1.4rem}
+button:disabled{opacity:.4}
+.reset{margin:12px 16px;font-size:.94rem}
+#ticket .buttons{margin:24px 0}
+#ticket output{margin-bottom:20px;font-size:1.04rem;color:#ffdaa7}
+#portions{width:100%;accent-color:#ffc275;margin:16px 0}
+.glass summary{font-size:1rem;padding:14px 0 0}
+.glass details{margin-top:18px}
+.wide{display:block;min-height:0;max-width:1100px;margin:auto}
+.offer{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:8%;padding:5%;margin:30px 0}
+.offer h3{font-size:clamp(2.3rem,3.6vw,4rem)}
+.offer ul{list-style:none;padding:0;margin:0}
+.offer li{padding:17px 0;border-bottom:1px solid #fff2}
+.offer li:before{content:'✓';margin-right:14px;color:#ffdbac}
+#rate:not(:empty){font-size:1.5rem;margin-bottom:16px}
+[aria-pressed=true].pill{color:#20151b;background:#fff7f0}
+[hidden]{display:none!important}
+#final img{filter:hue-rotate(36deg)}
+@media(max-width:800px){
+.scene,.reverse{flex-direction:column;justify-content:center;text-align:center;gap:16px;padding:90px 0 48px}
+.scene>div{width:100%}.scene>img{order:-1;width:min(68vw,32svh)}
+h1,h2{font-size:clamp(2.3rem,10vw,4rem);margin:14px auto 24px}
+p{margin:15px auto 24px}
+.glass{text-align:left}
+.wide{padding:95px 0 40px}
+#switch{display:grid;grid-template-columns:repeat(2,1fr)}
+.offer{grid-template-columns:1fr;gap:16px;padding:24px}
+#ticket .pill{padding-inline:14px}
+.row{font-size:.92rem}
+#units{gap:10px}
+}
+@media(prefers-reduced-motion:reduce){.scene>img{animation:none}.ambience{--light-x:18vw;--violet:0}}

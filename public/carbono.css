@@ -1,0 +1,97 @@
+body{background:#061613;--mint:#bafcac;--ink:#0d2a21}
+header{background:#05201d78}
+.ambience{background:radial-gradient(ellipse at 23% 110%,#203c32,transparent 65%),#061513}
+.ambience:after{background:radial-gradient(ellipse 61vw 70% at 50% 48%,#196845,transparent 93%)}
+.ambience:before{background:radial-gradient(ellipse at 70% 60%,#484780,transparent 70%)}
+small,.planCard li:before,#answer,.tip{color:#c6f8cd}
+#inicio img{view-transition-name:carbono}
+#inicio h1{font-size:clamp(52px,5.7vw,94px)}
+#inicio p,.forecastCopy p{max-width:37ch}
+.pill:not(.ghost),.featured .pill,#choose,.planName span{background:var(--mint);color:var(--ink)}
+:focus-visible{outline-color:var(--mint)!important}
+.featured{background:radial-gradient(ellipse at 60% 0,#b2ff7342,transparent 75%),linear-gradient(145deg,#19563d,#0a2b26);border-color:#b6f7a2}
+.planCard.matched{border-color:var(--mint);box-shadow:0 0 30px #95fca32d}
+.planCard:not(.featured),.advisor,.lens{background:linear-gradient(140deg,#ffffff13,#ffffff04),#071c1c66}
+#guide svg{stroke:var(--mint)}
+#needs [aria-pressed=true],#needs button:hover,#guide summary:hover{border-color:#bafcac99;background:#bafcac14}
+#needs [aria-pressed=true] i{background:var(--mint)}
+#experiencia{display:block;min-height:auto;padding:115px 0 60px}
+.intro{text-align:center;margin-bottom:38px}
+.intro h2{font-size:clamp(36px,4.5vw,70px);margin:14px 0 0}
+.workspace,.lens{border:1px solid #ffffff36;border-radius:34px;overflow:hidden;box-shadow:0 25px 80px #00150f44}
+.workspace{max-width:1090px;margin:auto;display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(145deg,#ffffff08,transparent),#081d1af5;scroll-margin-top:18px}
+.topline,.step,#decision label,#estimate{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.topline{grid-column:1/-1;border-bottom:1px solid #fff2;padding:10px 30px;font-weight:550}
+.topline i{display:inline-block;border-radius:50%;width:8px;height:8px;background:var(--mint);margin-right:8px;box-shadow:0 0 13px #8bf7b3}
+#reset,#prev{color:#cef4e1;font-size:14px;min-height:44px;padding:0 6px}
+.blueprint{position:relative;display:grid;place-items:center;background:radial-gradient(ellipse,#2180526b,transparent 75%),repeating-linear-gradient(0deg,#a3ffe009 0 1px,transparent 1px 27px),repeating-linear-gradient(90deg,#a3ffe009 0 1px,transparent 1px 27px),#092521}
+#model{width:98%;max-height:422px;overflow:hidden;margin-bottom:28px}
+.level{transition:transform .8s cubic-bezier(.2,.75,.18,1),opacity .6s}
+.level path{transition:fill .55s}
+.workspace:not([data-step="0"]) .level:not(.l2){opacity:.24}
+.workspace:not([data-step="0"]) :is(.l3,.l4,.l5){transform:translateY(-46px)}
+.workspace:not([data-step="0"]) :is(.l0,.l1){transform:translateY(26px)}
+.workspace:not([data-step="0"]) .l2 path:first-child{fill:var(--accent,#c7f66a)}
+#caption{position:absolute;bottom:5%;font-size:14px;color:#c2fbd8}
+#decision{display:flex;flex-direction:column;justify-content:center;padding:clamp(22px,3vw,48px);min-height:495px}
+.step{font-size:13px;color:var(--mint);height:38px}
+#decision h3,.lens h3,#phaseText h3{font-size:clamp(27px,2.6vw,42px);margin:14px 0 16px;letter-spacing:-.05em;outline:none}
+#decision p,.lens p,#phaseText p{margin:0 0 18px;font-size:17px;line-height:1.5;max-width:45ch}
+#decision details{margin:0}
+#decision summary,.export{padding:14px 0;font-size:16px;text-align:left;letter-spacing:-.02em}
+#decision details div,.legend{font-size:14px;color:#bdd6cc;line-height:1.55;padding-bottom:14px}
+#decision .pill{margin-top:20px;align-self:stretch}
+.split{display:flex;gap:4px;margin:4px 0 10px;overflow:hidden;border-radius:12px}
+.split i{height:13px;width:60%;background:#bcf77e}
+.split i+i{width:24%;background:#4bceb6}
+.split i:last-child{width:16%;background:#61857a}
+#mixes,#roles,#timeline{display:flex;gap:7px;flex-wrap:wrap}
+#mixes button,#roles button,#timeline button{border-radius:30px;padding:11px 16px;min-height:44px;font-size:15px;border:1px solid #fff3;background:#ffffff09}
+#mixes button{flex:1;border-radius:18px;padding:14px 6px}
+#mixes span{display:block;font-size:13px;margin-top:5px}
+:is(#mixes,#roles,#timeline) button[aria-pressed=true]{background:var(--mint);color:var(--ink)}
+#decision label{margin-top:22px}
+#volume{width:100%;margin:8px 0;accent-color:var(--mint);height:32px}
+#estimate,.summaryMetric,.review{padding:16px;background:#beffb70e;border-radius:18px;color:var(--mint);margin:4px 0 12px;flex-wrap:wrap}
+#estimate span,.summaryMetric span{font-size:14px}
+.export{color:var(--mint)}
+#equipo{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:130px 0}
+.lens{padding:clamp(22px,3vw,44px)}
+#view{margin-top:35px;min-height:180px}
+#ciclo,#closing{text-align:center}
+#timeline{justify-content:center}
+#phaseText{border-top:1px solid #fff2;margin-top:34px;padding:20px 0;min-height:205px}
+#phaseText p{margin:auto}
+#closing{padding:140px 0 180px;max-width:1000px;margin:auto}
+#preguntas p{max-width:65ch}
+@media(max-width:950px){
+ #equipo{display:block;text-align:center;padding:90px 0}
+ #equipo p{margin-inline:auto}
+ #roles{justify-content:center}
+}
+@media(max-width:800px){
+ #inicio h1{font-size:clamp(34px,10vw,58px)}
+ #inicio .buttons{gap:8px}
+ #inicio .pill{padding-inline:15px;font-size:14px}
+ #experiencia{padding:84px 0 30px}
+ .workspace{display:block;border-radius:26px}
+ .topline{padding:3px 14px;font-size:14px}
+ #reset{font-size:13px}
+ #model{width:100%;height:clamp(130px,24svh,210px);margin:3px 0 21px}
+ #caption{bottom:5px;font-size:12px}
+ #decision{min-height:0;padding:14px 19px 20px}
+ #decision h3{font-size:26px;margin:6px 0 12px}
+ #decision p{font-size:15px;margin:0 0 12px}
+ #decision summary{font-size:15px;padding:12px 0}
+ #decision .pill{margin-top:12px}
+ .step{height:32px}
+ #mixes button{font-size:14px}
+ #mixes span{font-size:12px}
+ #roles button,#timeline button{font-size:14px;padding:10px 12px}
+ #view{min-height:0}
+ #equipo{padding-bottom:20px}
+ #closing{padding:90px 0}
+}
+@media(max-width:370px){header .brand{font-size:14px;gap:4px}header .brand svg{width:21px}#inicio .buttons{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.level,.level path{transition:none}}
+@media(max-width:800px){.intro{margin-bottom:54px}.workspace{scroll-margin-top:2px}}

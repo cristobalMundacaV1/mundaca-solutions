@@ -5,9 +5,14 @@ import { siteUrl } from "@/content/site";
 import { products } from "@/content/products";
 import { solutions } from "@/content/solutions";
 
-/** Every public URL of the site. The SEO closure fixed this list at 11 routes: do not grow it silently. */
+/** Every public URL of the site. Keep this inventory in sync with the public sitemap. */
 export const publicPaths = [
   "",
+  "/historia.html",
+  "/foodies.html",
+  "/carbono-zero.html",
+  "/hospiamigo.html",
+  "/innovandotp.html",
   "/productos",
   "/productos/foodies",
   "/productos/carbono-zero",
@@ -21,9 +26,9 @@ export const publicPaths = [
 ];
 
 describe("sitemap", () => {
-  it("lists exactly the 11 published routes", () => {
+  it("lists exactly the 16 published routes", () => {
     const urls = sitemap().map((entry) => entry.url);
-    expect(urls).toHaveLength(11);
+    expect(urls).toHaveLength(16);
     expect(urls.sort()).toEqual(publicPaths.map((path) => `${siteUrl}${path}`).sort());
   });
 
