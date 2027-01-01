@@ -81,7 +81,13 @@
     error.textContent=data.message || 'No pudimos confirmar el envío. Puedes escribirnos por WhatsApp.'
     return
    }
+   el('#finish-step small').textContent=data.reference ? 'Solicitud MS-'+data.reference : 'Solicitud enviada'
    el('#finish-title').textContent='¿Seguimos por WhatsApp?'
+   el('#finish-step p').textContent=data.notified===false
+    ? 'Tu solicitud quedó registrada. No pudimos avisar al equipo por correo. Puedes contactarnos por WhatsApp.'
+    : data.confirmationAccepted===false
+     ? 'Recibimos tu solicitud, pero no pudimos enviarte la confirmación por correo.'
+     : 'Gracias por escribirnos. Si prefieres continuar ahora, conversemos por WhatsApp.'
    step(2)
   }catch{
    error.textContent='No pudimos confirmar el envío. Puedes escribirnos por WhatsApp.'

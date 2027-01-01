@@ -1,0 +1,63 @@
+/* Use the available browser height, including laptops at 125–150% OS scaling. */
+@media (min-width:801px) and (max-height:900px) {
+  header { top:clamp(12px,2.2svh,20px); padding:7px 10px 7px 21px; }
+  header .brand { font-size:1.05rem; gap:8px }
+  header .brand svg { width:28px }
+  header nav { font-size:.875rem; gap:clamp(15px,2.35vw,34px) }
+  header .pill, header .close { min-height:36px; height:36px; font-size:.865rem }
+  header .close { width:36px }
+  header .pill { padding-inline:19px }
+  .wrap.hero { min-height:100svh; padding-block:90px 76px }
+  .hero .copy h1 { font-size:clamp(2.55rem,min(5.3vw,9.6svh),4.9rem) }
+  .hero .art { width:min(40%,68svh);right:2% }
+  .hero .bottom { bottom:3svh }
+  .product.wrap, .center.wrap, .journey.wrap, .scene {
+    padding-block:clamp(78px,12svh,104px) clamp(34px,6svh,54px);
+    min-height:100svh;
+  }
+  .product .object, .scene>img { width:min(43%,73svh); margin-inline:auto }
+  .product .words h2, .scene#inicio h1, .scene h2, .journey h2, .center h2,
+  #stage ~ main section .copy :is(h1,h2) {
+    font-size:clamp(2.15rem,min(4.35vw,8.2svh),4.4rem);
+    margin-block:clamp(12px,2.3svh,20px);
+  }
+  .hero .copy p, .product .words p, .center p, .scene p, main section .copy p {
+    font-size:clamp(1rem,1.3vw,1.16rem); margin-block:16px 24px; line-height:1.42
+  }
+  .words small { font-size:1rem }
+  .words .signature { margin-bottom:14px }
+  .hero .pill,.product .pill,.center .pill,.scene .pill { min-height:45px; font-size:.92rem; padding-inline:21px }
+  .journey .steps summary { padding-block:13px; font-size:clamp(1.15rem,1.65vw,1.6rem) }
+  .journey .steps p { margin-block:8px 12px }
+  .center .endmark { width:min(22svh,185px) }
+  #stage .art { width:min(40vw,59svh) }
+}
+@media (min-width:801px) and (max-height:640px) {
+  .hero .buttons,.scene .buttons { gap:9px; flex-wrap:wrap }
+  .hero .copy p,.product .words p,.scene p { margin-block:12px 18px }
+  .product .object,.scene>img { width:min(41%,69svh) }
+  .hero .bottom { bottom:12px }
+  .hero .pill,.scene .pill { padding-inline:16px }
+  #conversation #contact-title { font-size:2.45rem }
+}
+@media (min-width:801px) and (max-height:790px) {
+  #conversation .letter { padding-block:12px 16px }
+  #conversation .bar { padding:6px 10px 6px 20px }
+  #conversation .dismiss { width:36px; height:36px }
+  #conversation .compose { padding-top:12px }
+  #conversation .flight { width:min(39%,62svh); margin-inline:auto }
+  #conversation #question, #conversation #contact-title, #conversation #finish-title {
+    font-size:clamp(2rem,6.4svh,3.2rem); margin:8px 0 16px
+  }
+  #conversation .channels>* { min-height:46px }
+  #conversation .note textarea { height:70px; padding-top:10px }
+  #conversation .note { margin-bottom:14px }
+  #conversation .fields { gap:10px }
+  #conversation .fields label { grid-column:auto }
+  #conversation .fields input { padding:10px 13px; margin-top:4px }
+  #conversation form summary { padding-block:6px }
+  #conversation .return { min-height:28px }
+  #conversation #contact-step .hint { margin:8px 0 14px }
+  #conversation #send-error { margin:4px 0; font-size:.9rem }
+  #conversation .pill { min-height:44px }
+}
