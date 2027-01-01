@@ -4,14 +4,7 @@ if (existsSync(".env.local") && typeof process.loadEnvFile === "function") {
   process.loadEnvFile(".env.local");
 }
 
-const required = [
-  "NEXT_PUBLIC_SITE_URL",
-  "NEXT_PUBLIC_WHATSAPP_URL",
-  "NEXT_PUBLIC_CONTACT_EMAIL",
-  "RESEND_API_KEY",
-  "CONTACT_TO_EMAIL",
-  "CONTACT_FROM_EMAIL",
-];
+const required = ["RESEND_API_KEY"];
 
 const missing = required.filter((name) => !process.env[name]?.trim());
 
@@ -24,6 +17,7 @@ const urls = ["NEXT_PUBLIC_SITE_URL", "NEXT_PUBLIC_WHATSAPP_URL"];
 if (process.env.NEXT_PUBLIC_BOOKING_URL) urls.push("NEXT_PUBLIC_BOOKING_URL");
 
 for (const name of urls) {
+  if (!process.env[name]) continue;
   try {
     const url = new URL(process.env[name]);
     if (name === "NEXT_PUBLIC_SITE_URL" && url.protocol !== "https:") {

@@ -77,8 +77,11 @@ function display(el,html,focus=true){
  const heading=el.querySelector('h3')
  if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}
  Aurora.enter(el.querySelector('.sheet')||heading||el,0,0,9)
- const box=el.getBoundingClientRect()
- if(box.top<70||box.bottom>innerHeight-6)el.scrollIntoView({block:'start',behavior:Aurora.enabled()?'smooth':'instant'})
+ const panel=innerWidth>900 && el.closest('.desk,.device') || el
+ const box=panel.getBoundingClientRect()
+ const section=panel.closest('#experiencia')
+ const target=innerWidth>900 && section && section.offsetHeight<=innerHeight ? section : panel
+ if(box.top<76||box.bottom>innerHeight-12)target.scrollIntoView({block:'start',behavior:Aurora.enabled()?'smooth':'instant'})
 }
 for(const el of [sim,relay])el.addEventListener('click',e=>{
  const b=e.target.closest('button[data-do]')
