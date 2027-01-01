@@ -73,3 +73,28 @@ test("compact laptop layout keeps the product and form actions in view", async (
   await page.locator("#request").click();
   await expect(page.locator("#contact-step button[type=submit]")).toBeInViewport({ratio: 1});
 });
+
+for (const [width, height] of [[1280, 574], [1366, 650]]) {
+  test(`Laptop demos clear the fixed header and keep actions visible at ${width}x${height}`, async ({ page, isMobile }) => {
+    test.skip(isMobile);
+    await page.setViewportSize({ width, height });
+    for (const slug of ["carbono-zero", "innovandotp", "hospiamigo", "foodies"]) {
+      await page.goto("/" + slug + ".html#experiencia");
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        document.querySelector("#experiencia")!.scrollIntoView({ behavior: "instant" });
+      });
+      const panel = page.locator("#experiencia :is(.workspace,.desk,.device)").first();
+      const action = { "carbono-zero": "#next", foodies: "#send", innovandotp: ".caseBody .pill" }[slug];
+      const steps = slug === "carbono-zero" ? 5 : action ? 4 : 1;
+      for (let step = 1; step <= steps; step++) {
+        if (step > 1) await page.locator(action!).first().click();
+        await expect.poll(() => panel.evaluate(el => {
+          const rect = el.getBoundingClientRect();
+          const nav = document.querySelector("header")!.getBoundingClientRect();
+          return Math.min(rect.top - nav.bottom, innerHeight - rect.bottom);
+        }), { message: slug + " step " + step }).toBeGreaterThanOrEqual(12);
+      }
+    }
+  });
+}

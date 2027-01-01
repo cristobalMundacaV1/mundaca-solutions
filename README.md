@@ -8,7 +8,7 @@ Usa Node 22 y ejecuta `npm ci`, `npm run check`, `npx playwright install chromiu
 
 - Las páginas de Aurora son /, /historia.html, /carbono-zero.html, /foodies.html, /hospiamigo.html e /innovandotp.html. Las rutas de soporte, soluciones, productos y legales existentes siguen disponibles.
 - Inicio y Foodies envían solicitudes con consentimiento a /api/contact. La API solicita el ID insertado en Supabase antes del envío. La referencia MS aparece solo cuando se confirma la inserción. Si Supabase falla, se mantiene la recepción por correo. La respuesta distingue stored, notified y confirmationAccepted. La aceptación de Resend no garantiza la entrega en bandeja. WhatsApp sigue disponible.
-- Verifica en Vercel RESEND_API_KEY, CONTACT_FROM_EMAIL, CONTACT_TO_EMAIL, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_LEADS_TABLE y NEXT_PUBLIC_SITE_URL. No guardes secretos en Git. Los tests interceptan el envío y no comprueban credenciales de producción.
+- Verifica en Vercel RESEND_API_KEY y, para guardar solicitudes, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_LEADS_TABLE y NEXT_PUBLIC_SITE_URL. No guardes secretos en Git. Los tests interceptan el envío y no comprueban credenciales de producción.
 - Para volver a la portada anterior, define LEGACY_HOME=1 y recompila. Para revertir toda la entrega, restaura el despliegue anterior en Vercel. El commit de referencia previo es 5d998a74af7b2f56b020f4e54f81ab3a3ba257fe.
 - Las pruebas de navegador usan la suite de Aurora por defecto. Con LEGACY_HOME=1 en compilación y pruebas se ejecuta la suite anterior. Las siguientes notas describen la implementación previa y los servicios compartidos.
 
@@ -73,8 +73,9 @@ NEXT_PUBLIC_WHATSAPP_URL=https://wa.me/56966635509?text=Hola%2C%20quiero%20conve
 NEXT_PUBLIC_CONTACT_EMAIL=contacto@mundacasolutions.com
 
 RESEND_API_KEY=
-CONTACT_TO_EMAIL=contacto@mundacasolutions.com
-CONTACT_FROM_EMAIL=Mundaca's Solutions <contacto@mundacasolutions.com>
+# Opcionales. El servidor usa estos valores por defecto.
+# CONTACT_TO_EMAIL=cristobal@mundacasolutions.com
+# CONTACT_FROM_EMAIL="Mundaca's Solutions <no-reply@mundacasolutions.com>"
 
 SUPABASE_URL=
 SUPABASE_SERVICE_ROLE_KEY=
@@ -87,16 +88,8 @@ SUPABASE_LEADS_TABLE=landing_leads
 
 1. Agregar y verificar `mundacasolutions.com` en Resend.
 2. Crear una API key de envío.
-3. En Vercel, definir `RESEND_API_KEY` para Production, Preview y Development según corresponda.
-4. Definir `CONTACT_TO_EMAIL` con el correo que recibirá las solicitudes.
-5. Definir `CONTACT_FROM_EMAIL` con una dirección del dominio verificado.
-6. Volver a desplegar después de modificar variables.
-
-Durante pruebas puede usarse:
-
-```env
-CONTACT_FROM_EMAIL=Mundaca's Solutions <onboarding@resend.dev>
-```
+3. En Vercel, guardar `RESEND_API_KEY` en Production y volver a desplegar. Nunca usar el prefijo `NEXT_PUBLIC_` para claves.
+4. Por defecto, ambos correos salen de `no-reply@mundacasolutions.com`. Las respuestas del cliente y los avisos llegan a `cristobal@mundacasolutions.com`. Responder un aviso escribe al cliente. Si existen `CONTACT_TO_EMAIL` o `CONTACT_FROM_EMAIL` en Vercel, tienen prioridad sobre estos valores.
 
 ## Persistencia opcional en Supabase
 

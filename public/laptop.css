@@ -61,3 +61,105 @@
   #conversation #send-error { margin:4px 0; font-size:.9rem }
   #conversation .pill { min-height:44px }
 }
+
+/* Keep anchored product sections clear of the floating navigation.
+   Size the content itself so the next action is visible without clipping. */
+@media (min-width:901px) {
+  main.wrap { width:min(84%,1200px) }
+  main.wrap > section:not(#inicio) { max-width:1100px; margin-inline:auto }
+  main.wrap :is(#experiencia,#prevision,#planes,#preguntas,#ciclo,#equipo,#origen,#final,#closing) { scroll-margin-top:-86px }
+  .workspace,.desk { max-width:1000px; margin-inline:auto }
+  #preguntas.wide { max-width:940px }
+  #cards { gap:clamp(18px,2vw,30px) }
+}
+@media (min-width:901px) and (max-height:900px) {
+  main.wrap { width:min(84%,1160px) }
+  #experiencia { overflow-anchor:none }
+  main.wrap :is(#experiencia,#prevision,#planes,#preguntas,#ciclo,#equipo,#origen,#final,#closing) {
+    padding-block:clamp(86px,13svh,112px) clamp(32px,6svh,56px);
+    min-height:100svh;
+  }
+  main.wrap :is(#experiencia,#prevision,#equipo,#ciclo,#preguntas,#planes) h2 {
+    font-size:clamp(32px,min(3.65vw,6.4svh),54px);
+    line-height:1.07; margin:12px 0 22px;
+  }
+  main.wrap #experiencia:has(.workspace), .innovando main.wrap #experiencia.trial {
+    display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:0;
+  }
+  #experiencia :is(.intro,.caseTitle) { margin:0 0 clamp(16px,3.2svh,28px) }
+  main.wrap #experiencia :is(.intro,.caseTitle) h2 { margin:6px 0 0;font-size:clamp(28px,5.2svh,42px) }
+  #experiencia :is(.intro,.caseTitle) small { font-size:.9rem }
+  .workspace,.desk { width:min(100%,clamp(910px,156svh,1020px));margin-block:0;border-radius:26px }
+  .topline,.deskBar { padding:4px 24px;font-size:15px }
+  #reset,.deskBar button,#prev { min-height:36px }
+  #model { max-height:clamp(238px,41svh,365px); margin-bottom:34px }
+  #decision { padding:clamp(16px,3.3svh,32px) clamp(22px,2.5vw,36px);min-height:clamp(322px,54svh,450px) }
+  #decision h3,.desk h3,.relay h3,#phaseText h3 { font-size:clamp(23px,4svh,32px);margin:9px 0 13px }
+  #decision p,.desk p,.relay p,#phaseText p { font-size:16px;margin:0 0 12px;line-height:1.4 }
+  #decision .step { height:26px }
+  #decision summary,#decision .export { font-size:15px;padding:9px 0 }
+  #decision label { margin-top:14px;font-size:15px }
+  #volume { height:26px;margin:4px 0 }
+  #mixes { gap:12px }
+  #mixes button { padding:9px 6px;border-radius:14px }
+  #estimate,.summaryMetric,.review { padding:11px 14px;margin:3px 0 6px;font-size:15px;border-radius:14px }
+  #decision .pill,.desk .pill,.relay .pill,#cards .pill,#enterprise .pill { margin-top:12px;min-height:44px;font-size:15px }
+  .progressCase { margin:14px 3% 0 }
+  .caseBody { min-height:clamp(270px,46svh,380px);gap:5%;padding:18px 3% 22px }
+  .casePaper { padding:18px 20px }
+  .casePaper h4 { margin:6px 0 12px;font-size:23px }
+  .casePaper .pairLine,.record .pairLine { min-height:34px;font-size:15px }
+  .bubble,.replyText,.record { font-size:15px;line-height:1.4;margin-bottom:8px;padding:14px 16px }
+  .boxGrid { grid-template-columns:repeat(6,minmax(0,1fr));max-width:290px;margin:0 auto 12px }
+  .counter { padding:4px 0 10px }
+  .counter button { width:40px;height:40px }
+  .desk .quiet { min-height:36px }
+  .desk .pickCase { padding:11px 14px }
+  .relay,.handoff { padding:clamp(20px,3.6svh,30px) }
+  .relay .miniMap .haMap { max-height:clamp(125px,24svh,200px) }
+  #experiencia .visitor { padding:15px;gap:8px;min-height:clamp(405px,70svh,565px) }
+  .visitor h3 { margin:5px 0 10px;font-size:1.35em }
+  .categories { margin:12px 0;gap:8px }
+  .visitor .categories button { min-height:clamp(65px,12svh,94px);padding:7px 5px;gap:4px }
+  .visitor .categories button:last-child { min-height:46px;flex-direction:row;justify-content:center }
+  .visitor .haMap { max-height:30svh }
+  .visitor .pick { min-height:44px;margin-top:7px }
+  .visitor .haBtn,.visitor .searchBox,.visitor .primary { min-height:42px }
+  .visitor .searchBox button { min-height:40px }
+  #ticket,.supply { min-height:clamp(345px,57svh,490px) }
+  .alertArt { height:clamp(68px,12svh,110px) }
+  #guide { margin-bottom:28px }
+  #cards .planCard { padding:clamp(17px,2vw,26px) }
+  #cards .planName h3 { font-size:clamp(24px,2vw,30px) }
+  #cards .planCard ul { margin:16px 0 18px;padding-top:12px }
+  #cards .planCard li { padding:5px 0 }
+  #cards .planCard .pill { margin-top:auto }
+  #planes .advisor { padding:20px 24px }
+  #needs button { min-height:46px;padding:9px 12px }
+  #preguntas details summary { padding-block:18px;font-size:clamp(18px,1.7vw,24px) }
+}
+@media (min-width:901px) and (max-height:680px) {
+  main.wrap #experiencia :is(.caseTitle,.intro) { display:flex;align-items:center;justify-content:space-between;gap:20px;width:min(100%,clamp(910px,156svh,1020px));margin-inline:auto;text-align:left }
+  main.wrap #experiencia :is(.caseTitle,.intro) h2 { order:-1;margin:0 }
+  .screen .statusbar,.screen:after { display:none }
+  .device .screen { padding:10px 18px }
+  .menurow { padding-block:4px }
+  .dish { min-height:72px }
+  #send { min-height:44px;margin-top:10px }
+  .supply .buy { margin-top:8px;padding:11px 14px 6px }
+  .supply h3 { font-size:22px }
+  .supply .line { min-height:27px }
+  .supply .alertArt { height:58px }
+  .visitor .categories svg { width:32px!important;height:32px!important;padding:5px }
+  #experiencia .visitor:not(.bigger) { font-size:15px;gap:6px;padding:12px 15px }
+  .visitor .categories { margin:8px 0;gap:6px }
+  .visitor .categories button { min-height:64px }
+  .screen .apphead { margin:4px 0 8px }
+  .visitor .categories button { font-size:.9em }
+  .caseBody { padding-block:12px 16px }
+  .desk .counter strong { font-size:28px }
+  .desk .bubble,.desk .replyText { padding:10px 14px }
+  .desk .casePaper { padding:14px 18px }
+  .desk .pickCase { padding:8px 14px }
+  .desk .casePaper .pairLine { min-height:30px }
+}

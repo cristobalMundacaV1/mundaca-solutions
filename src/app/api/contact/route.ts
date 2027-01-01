@@ -303,9 +303,9 @@ export async function POST(request: Request) {
       return json({ ok: true });
     }
 
-    const apiKey = process.env.RESEND_API_KEY;
-    const to = process.env.CONTACT_TO_EMAIL;
-    const from = process.env.CONTACT_FROM_EMAIL;
+    const apiKey = process.env.RESEND_API_KEY?.trim();
+    const to = process.env.CONTACT_TO_EMAIL?.trim() || "cristobal@mundacasolutions.com";
+    const from = process.env.CONTACT_FROM_EMAIL?.trim() || "Mundaca's Solutions <no-reply@mundacasolutions.com>";
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://mundacasolutions.com";
 
     // An INSERT returning its generated ID confirms persistence. Preserve email
@@ -316,13 +316,8 @@ export async function POST(request: Request) {
     });
     const reference = leadId ? leadId.slice(0, 8).toUpperCase() : null;
 
-    if (!apiKey || !to || !from) {
-      const missing = [
-        !apiKey && "RESEND_API_KEY",
-        !to && "CONTACT_TO_EMAIL",
-        !from && "CONTACT_FROM_EMAIL",
-      ].filter(Boolean);
-      console.error("Missing contact environment variables:", missing.join(", "));
+    if (!apiKey) {
+      console.error("Missing RESEND_API_KEY");
       if (leadId) {
         return json({ ok: true, reference, stored: true, notified: false, confirmationAccepted: false });
       }
@@ -364,7 +359,7 @@ export async function POST(request: Request) {
       }
     }
     const receipt = await resend.emails.send({
-      from, to: payload.email,
+      from, to: payload.email, replyTo: to,
       subject: `Recibimos tu solicitud${suffix} — Mundaca's Solutions`,
       html: customerTemplate({
         name: safe.name, company: safe.company, service: safe.service, siteUrl,

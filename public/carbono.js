@@ -160,7 +160,11 @@ function go(n){
  Aurora.enter(panel,0,14,0)
  panel.querySelector('h3').focus({preventScroll:true})
  const rect=$('.workspace').getBoundingClientRect()
- if(rect.top<68||rect.bottom>innerHeight)$('.workspace').scrollIntoView({block:'start'})
+ if(rect.top<76||rect.bottom>innerHeight-12){
+  const section=$('#experiencia')
+  const target=innerWidth>900 && section.offsetHeight<=innerHeight ? section : $('.workspace')
+  target.scrollIntoView({block:'start'})
+ }
 }
 panel.onclick=e=>{if(e.target.closest('#next'))go(step+1);else if(e.target.closest('#prev'))go(step-1)}
 $('#reset').onclick=()=>{factor=240;volume=100;go(0);syncOrder(true)}

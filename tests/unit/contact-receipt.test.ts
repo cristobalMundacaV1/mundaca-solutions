@@ -9,9 +9,9 @@ afterEach(() => {
   send.mockReset();
 });
 
-async function submit(mailConfigured = true) {
+async function submit(mailConfigured = true, defaults = false) {
   for (const key of ["RESEND_API_KEY", "CONTACT_FROM_EMAIL", "CONTACT_TO_EMAIL", "SUPABASE_SERVICE_ROLE_KEY"]) {
-    vi.stubEnv(key, "test");
+    vi.stubEnv(key, defaults && key !== "RESEND_API_KEY" ? "" : "test");
   }
   if (!mailConfigured) vi.stubEnv("RESEND_API_KEY", "");
   vi.stubEnv("SUPABASE_URL", "https://example.invalid");
@@ -62,4 +62,14 @@ test("absent email credentials and storage never show a successful submission", 
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(null, { status: 401 })));
   expect((await submit(false)).status).toBe(503);
   expect(send).not.toHaveBeenCalled();
+});
+
+test("a Resend key alone routes both emails and replies", async () => {
+  send.mockResolvedValue({ data: { id: "accepted" } });
+  const response = await submit(true, true);
+  expect(await response.json()).toMatchObject({ stored: false, notified: true, confirmationAccepted: true });
+  const from = "Mundaca's Solutions <no-reply@mundacasolutions.com>";
+  const inbox = "cristobal@mundacasolutions.com";
+  expect(send).toHaveBeenNthCalledWith(1, expect.objectContaining({ from, to: inbox, replyTo: "test@example.org" }));
+  expect(send).toHaveBeenNthCalledWith(2, expect.objectContaining({ from, to: "test@example.org", replyTo: inbox }));
 });
